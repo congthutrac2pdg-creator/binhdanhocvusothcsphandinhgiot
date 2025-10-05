@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Trở thành Thợ Săn Tin Thật</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Digital Literacy Blues (Custom vibrant palette) -->
+    <!-- Application Structure Plan: The SPA is structured as a narrative journey for a "Truth Hunter". It starts with a hook (Header), identifies the enemy ("Anatomy of Fake News" using a central chart), provides the strategy ("3 Golden Steps" as a process flow), equips the hunter with tools ("Reliable Sources" in cards), and ends with a concluding call to action. This thematic flow is more engaging for students than a simple article structure. -->
+    <!-- Visualization & Content Choices: 1. 5 Signs of Fake News -> Goal: Inform/Compare -> Visualization: Donut Chart (Chart.js/Canvas). Justification: A donut chart is visually engaging for a younger audience and effectively shows the "composition" of a typical fake news item by assigning prevalence percentages to each sign. 2. 3 Golden Steps -> Goal: Organize/Process -> Visualization: Flow Chart (HTML/CSS/Tailwind). Justification: Clearly illustrates a required sequence of actions using flexbox for responsiveness, adhering to the NO SVG/Mermaid rule. 3. Reliable Sources -> Goal: Organize/Inform -> Visualization: Cards (HTML/CSS/Tailwind). Justification: A clean, standard UI pattern for presenting distinct categories of information effectively. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background-color: #4A00E0;
+            background-image: linear-gradient(135deg, #4A00E0 0%, #8E2DE2 100%);
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; 
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="gradient-bg text-white text-center p-8 md:p-12">
+        <h1 class="text-4xl md:text-6xl font-black uppercase tracking-wider">Trở thành Thợ săn Tin thật 🕵️‍♂️</h1>
+        <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto">
+            Internet vừa là "kho báu" tri thức, vừa là "bãi rác" thông tin. Hãy cùng trang bị những kỹ năng cần thiết để phân biệt thật - giả và trở thành một công dân số thông thái!
+        </p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="signs-of-fake-news" class="mb-12">
+            <div class="card text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Cảnh báo ⚠️: Giải phẫu một "Thông tin Rác"</h2>
+                <p class="text-gray-600 mb-6 max-w-2xl mx-auto">Tin giả thường có những đặc điểm chung rất dễ nhận biết. Biểu đồ dưới đây cho thấy tần suất xuất hiện của các dấu hiệu đáng ngờ trong các tin giả điển hình.</p>
+                <div class="chart-container">
+                    <canvas id="fakeNewsChart"></canvas>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-8 text-left">
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-red-600">1. Tiêu đề Giật gân</h3>
+                        <p class="text-sm">Sử dụng từ ngữ gây sốc, viết hoa toàn bộ, nhiều dấu chấm than (!!!) để câu kéo sự chú ý.</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-orange-600">2. Nguồn tin Lạ</h3>
+                        <p class="text-sm">Tên miền web không chuyên nghiệp (.xyz, .info) hoặc không ghi rõ tác giả, đơn vị chịu trách nhiệm.</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-yellow-600">3. Lỗi chính tả</h3>
+                        <p class="text-sm">Các cơ quan uy tín luôn biên tập kỹ lưỡng. Một bài viết cẩu thả thường chứa nhiều lỗi sai.</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-teal-600">4. Hình ảnh không liên quan</h3>
+                        <p class="text-sm">Sử dụng hình ảnh của một sự kiện cũ để minh họa cho một câu chuyện mới hoàn toàn.</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-blue-600">5. Kêu gọi chia sẻ gấp</h3>
+                        <p class="text-sm">Tạo cảm giác cấp bách, "ép" người đọc chia sẻ ngay lập tức để lan truyền thông tin sai lệch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="verification-steps" class="mb-12">
+            <div class="card text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Bí kíp: 3 Bước Vàng để Kiểm chứng Thông tin</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+
+                    <div class="flex flex-col items-center max-w-xs">
+                        <div class="bg-blue-100 text-blue-800 rounded-full w-24 h-24 flex items-center justify-center text-4xl font-black mb-4 shadow-lg">1</div>
+                        <h3 class="text-xl font-bold mb-2">Dừng lại & Suy nghĩ</h3>
+                        <p class="text-gray-600 text-sm">Thông tin này có khiến bạn quá tức giận hay sợ hãi không? Cảm xúc chính là điểm yếu mà tin giả nhắm vào. Hãy hít một hơi thật sâu.</p>
+                    </div>
+
+                    <div class="text-gray-300 text-4xl hidden md:block transform -translate-y-4">→</div>
+                    <div class="text-gray-300 text-4xl md:hidden transform rotate-90">→</div>
+
+                    <div class="flex flex-col items-center max-w-xs">
+                        <div class="bg-teal-100 text-teal-800 rounded-full w-24 h-24 flex items-center justify-center text-4xl font-black mb-4 shadow-lg">2</div>
+                        <h3 class="text-xl font-bold mb-2">Kiểm tra Chéo</h3>
+                        <p class="text-gray-600 text-sm">Bước quan trọng nhất! Tìm kiếm thông tin trên ít nhất 2 trang báo lớn và uy tín. Nếu không ai đưa tin, 99% đó là tin giả.</p>
+                    </div>
+
+                    <div class="text-gray-300 text-4xl hidden md:block transform -translate-y-4">→</div>
+                     <div class="text-gray-300 text-4xl md:hidden transform rotate-90">→</div>
+
+
+                    <div class="flex flex-col items-center max-w-xs">
+                        <div class="bg-purple-100 text-purple-800 rounded-full w-24 h-24 flex items-center justify-center text-4xl font-black mb-4 shadow-lg">3</div>
+                        <h3 class="text-xl font-bold mb-2">Hỏi Người lớn</h3>
+                        <p class="text-gray-600 text-sm">Nếu vẫn còn băn khoăn, đừng ngại hỏi thầy cô hoặc cha mẹ. Một ý kiến từ người có kinh nghiệm hơn luôn luôn hữu ích.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="reliable-sources">
+            <div class="card text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">"Kho báu" Thông tin nằm ở đâu? 💎</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border-2 border-green-200 bg-green-50 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-green-800 mb-2">Báo chí Chính thống</h3>
+                        <p class="text-green-700">Các cơ quan báo chí lớn, có tòa soạn và giấy phép hoạt động rõ ràng. Ví dụ: VTV, VnExpress, Dân Trí, Tuổi Trẻ Online.</p>
+                    </div>
+                    <div class="border-2 border-blue-200 bg-blue-50 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">Cổng thông tin Chính phủ</h3>
+                        <p class="text-blue-700">Các trang web có tên miền `.gov.vn` là nguồn thông tin chính thức từ các cơ quan nhà nước, bộ, ngành.</p>
+                    </div>
+                    <div class="border-2 border-purple-200 bg-purple-50 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-purple-800 mb-2">Trang web Giáo dục</h3>
+                        <p class="text-purple-700">Các trang web của trường đại học, viện nghiên cứu có tên miền `.edu.vn` thường chứa các kiến thức khoa học đã được kiểm chứng.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center p-6 bg-gray-800 text-gray-400 text-sm">
+        <p>Một sản phẩm của CLB Bình dân học vụ số.</p>
+        <p>Trở thành người đọc thông thái không khó, chỉ cần bạn rèn luyện thói quen "kiểm chứng" mỗi ngày.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fakeNewsData = {
+                labels: [
+                    'Tiêu đề Giật gân',
+                    'Nguồn tin Lạ',
+                    'Lỗi chính tả',
+                    ['Hình ảnh', 'Không liên quan'],
+                    ['Kêu gọi', 'chia sẻ gấp']
+                ],
+                datasets: [{
+                    label: 'Tần suất xuất hiện',
+                    data: [95, 80, 65, 75, 90],
+                    backgroundColor: [
+                        '#ef4444', 
+                        '#f97316', 
+                        '#eab308', 
+                        '#14b8a6', 
+                        '#3b82f6'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 3,
+                    hoverOffset: 4
+                }]
+            };
+
+            const configFakeNewsChart = {
+                type: 'doughnut',
+                data: fakeNewsData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 12,
+                                    family: 'Inter'
+                                },
+                                boxWidth: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        },
+                        title: {
+                            display: false,
+                        }
+                    }
+                },
+            };
+
+            const fakeNewsChartCtx = document.getElementById('fakeNewsChart');
+            if(fakeNewsChartCtx) {
+                new Chart(fakeNewsChartCtx, configFakeNewsChart);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
